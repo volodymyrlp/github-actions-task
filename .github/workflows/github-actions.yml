@@ -1,0 +1,25 @@
+name: GitHub Actions Task
+run-name: Workflow triggered by ${{ github.actor }}
+
+on:
+  pull_request:
+
+env:
+  GITHUB_ACTIONS: true
+
+jobs:
+  github-task-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display GITHUB_ACTIONS environment variable
+        run: |
+          echo "GITHUB_ACTIONS is set to $GITHUB_ACTIONS"
+
+      - name: Show branch and repository
+        run: |
+          echo "Branch: ${{ github.head_ref }}"
+          echo "Repository: ${{ github.repository }}"
+
+      - name: Show event that triggered the workflow
+        run: |
+          echo "Triggered by event: ${{ github.event_name }}"
